@@ -1,0 +1,86 @@
+[
+  {
+    "title": "A Horse Walks into a Bar",
+    "author": "David Grossman",
+    "slug": "a-horse-walks-into-a-bar",
+    "goodreads": "https://www.goodreads.com/book/show/30408033-a-horse-walks-into-a-bar",
+    "cover": "a-horse-walks-into-a-bar.jpg"
+  },
+  {
+    "title": "Dragonfly: NASA and the Crisis Aboard Mir",
+    "author": "Bryan Burrough",
+    "slug": "dragonfly-nasa-and-the-crisis-aboard-mir",
+    "goodreads": "https://www.goodreads.com/book/show/1385708.Dragonfly",
+    "cover": "dragonfly-nasa-and-the-crisis-aboard-mir.jpg"
+  },
+  {
+    "title": "Last Evenings on Earth",
+    "author": "Roberto Bolaño",
+    "slug": "last-evenings-on-earth",
+    "goodreads": "https://www.goodreads.com/book/show/537640.Last_Evenings_on_Earth",
+    "cover": "last-evenings-on-earth.jpg"
+  },
+  {
+    "title": "Machine, Platform, Crowd",
+    "author": "Andrew McAfee",
+    "slug": "machine-platform-crowd",
+    "goodreads": "https://www.goodreads.com/book/show/38212111-machine-platform-crowd",
+    "cover": "machine-platform-crowd.jpg"
+  },
+  {
+    "title": "Snow Crash",
+    "author": "Neal Stephenson",
+    "slug": "snow-crash",
+    "goodreads": "https://www.goodreads.com/book/show/11357844-snow-crash",
+    "cover": "snow-crash.jpg"
+  },
+  {
+    "title": "The Ardent Swarm",
+    "author": "Yamen Manai",
+    "slug": "the-ardent-swarm",
+    "goodreads": "https://www.goodreads.com/book/show/56449198-the-ardent-swarm",
+    "cover": "the-ardent-swarm.jpg"
+  },
+  {
+    "title": "The Effective Executive",
+    "author": "Peter F. Drucker",
+    "slug": "the-effective-executive",
+    "goodreads": "https://www.goodreads.com/book/show/48019.The_Effective_Executive",
+    "cover": "the-effective-executive.jpg"
+  },
+  {
+    "title": "The Great Game: On Secret Service in High Asia",
+    "author": "Peter Hopkirk",
+    "slug": "the-great-game-on-secret-service-in-high-asia",
+    "goodreads": "https://www.goodreads.com/book/show/10878495-the-great-game",
+    "cover": "the-great-game-on-secret-service-in-high-asia.jpg"
+  },
+  {
+    "title": "The Last Lecture",
+    "author": "Randy Pausch",
+    "slug": "the-last-lecture",
+    "goodreads": "https://www.goodreads.com/book/show/40611510-the-last-lecture",
+    "cover": "the-last-lecture.jpg"
+  },
+  {
+    "title": "Where the Jackals Howl and Other Stories",
+    "author": "Amos Oz",
+    "slug": "where-the-jackals-howl-and-other-stories",
+    "goodreads": "https://www.goodreads.com/book/show/421380.Where_the_Jackals_Howl_and_Other_Stories",
+    "cover": "where-the-jackals-howl-and-other-stories.jpg"
+  },
+  {
+    "title": "Wings of Fire: An Autobiography",
+    "author": "A. P. J. Abdul Kalam",
+    "slug": "wings-of-fire-an-autobiography",
+    "goodreads": "https://www.goodreads.com/book/show/634583.Wings_of_Fire",
+    "cover": "wings-of-fire-an-autobiography.jpg"
+  },
+  {
+    "title": "Why Information Grows",
+    "author": "César Hidalgo",
+    "slug": "why-information-grows",
+    "goodreads": "https://www.goodreads.com/book/show/20763722-why-information-grows",
+    "cover": "why-information-grows.jpg"
+  }
+]
