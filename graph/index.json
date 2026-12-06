@@ -1,5 +1,9 @@
 {
   "graph": {
+    "/blog/a-doctor-that-was-killing-its-patients/": {
+      "in": [],
+      "out": []
+    },
     "/blog/automation-product-design-framework/": {
       "in": [],
       "out": []
@@ -54,6 +58,11 @@
     }
   },
   "pages": {
+    "/blog/a-doctor-that-was-killing-its-patients/": {
+      "permalink": "/blog/a-doctor-that-was-killing-its-patients/",
+      "section": "posts",
+      "title": "A Doctor That Was Killing Its Patients"
+    },
     "/blog/automation-product-design-framework/": {
       "permalink": "/blog/automation-product-design-framework/",
       "section": "posts",

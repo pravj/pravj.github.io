@@ -28,19 +28,37 @@
   <meta name="twitter:description" content="Note On this page, you’ll find my personal favorites first, followed by [some of] the books I’ve read grouped by what they’re about . Personal Favorites A Horse Walks into a BarDavid GrossmanThat one chance encounter with someone absurd or weird you don&#39;t want to remember, but it stays with you long after you leave the party. Dragonfly: NASA and the Crisis Aboard MirBryan BurroughA case study written like a space thriller about a partnership gone wrong, full of cultural clashes, misplaced expectations of influence, and the legacy of Soviet-era space engineering advancements. Last Evenings on EarthRoberto BolañoThe title story feels like a project Tarantino and Scorsese directed together, waiting to be released, with fast-paced conversations on a long drive and silences landing at just the right moments. Machine, Platform, CrowdAndrew McAfeeIdeas from this book helped us build a speech-to-text model at work in Indian languages that was better than Google&#39;s circa 2017-18. More tea can be shared over coffee. Snow CrashNeal StephensonOne of those books full of high-potential startup ideas, if only you&#39;d found them at the right time. Also, a reminder that timely pizza delivery is the real reason behind technological advancements. The Ardent SwarmYamen ManaiIt took a parallel universe for the author to explain the fragility of democracy and the danger of standing still while society moves on. Overthrowing an old regime doesn&#39;t make you safe. The Effective ExecutivePeter F. DruckerArgues that effectiveness is a discipline built around managing time and making decisions systematically. I often get teased for one takeaway, putting everything on the calendar. The Great Game: On Secret Service in High AsiaPeter HopkirkAs you flip the pages, you get to travel to Tashkent, Samarkand, and beyond, to see what the British and Russian empires were doing to maintain/get control over India. The Last LectureRandy PauschA dying man&#39;s advice on how to achieve your childhood dreams and make the most of your life, while caring for the relationships that matter. More than that, it&#39;s about how you live your life. Where the Jackals Howl and Other StoriesAmos OzCan you really get to know a person, or tell what they are actually thinking? The answer is no, but Amos Oz shares his views anyway, under the afternoon shade of an olive tree. Wings of Fire: An AutobiographyA. P. J. Abdul KalamThe book behind my first-ever all-nighter. I read it during my 12th board exams and finished it in one go; even though it meant risking the next day&#39;s paper. Teaches you to dream big and keep at it. Why Information GrowsCésar HidalgoAfter being rejected by an MIT Media Lab group, I discovered this book by its professor and learned to think about countries and economies as systems. Topics Building a Company •Who: The A Method for Hiring •The Lean Startup •The Culture Map •The Knowing-Doing Gap: How Smart Companies Turn Knowledge into Action •The CEO Test: Master the Challenges That Make or Break All Leaders •Zero to One: Notes on Startups, or How to Build the Future">
 
 <link rel="canonical" href="https://hackpravj.com/books/" />
-
-      <link
-        rel="stylesheet"
-        href="/css/index.min.39cfcdb9677a950173548d811c0afd850cc03f2ae25f30bde0bc1220b404d42e.css"
-        integrity="sha256-Oc/NuWd6lQFzVI2BHAr9hQzAPyriXzC94LwSILQE1C4="
-        crossorigin="anonymous"
-      />
-      <link
-        rel="stylesheet"
-        href="/css/photos.min.7d68a8afb4856793c9fb78ed546d63b89e9809a88cafdbc4922681cfed23cc34.css"
-        integrity="sha256-fWior7SFZ5PJ&#43;3jtVG1juJ6YCaiMr9vEkiaBz&#43;0jzDQ="
-        crossorigin="anonymous"
-      />
+<meta name="theme-color" content="#ffffff" />
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1a1b26');
+      }
+    } catch (e) {}
+  })();
+</script>
+        <link
+          rel="stylesheet"
+          href="/css/index.min.39cfcdb9677a950173548d811c0afd850cc03f2ae25f30bde0bc1220b404d42e.css"
+          integrity="sha256-Oc/NuWd6lQFzVI2BHAr9hQzAPyriXzC94LwSILQE1C4="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/photos.min.7d68a8afb4856793c9fb78ed546d63b89e9809a88cafdbc4922681cfed23cc34.css"
+          integrity="sha256-fWior7SFZ5PJ&#43;3jtVG1juJ6YCaiMr9vEkiaBz&#43;0jzDQ="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/dark-mode.min.a91e37ea14778467b944820ee9af08d46d09f23aac0ed3165a24748e795dff51.css"
+          integrity="sha256-qR436hR3hGe5RIIO6a8I1G0J8jqsDtMWWiR0jnld/1E="
+          crossorigin="anonymous"
+        />
 
 
       <script
@@ -82,11 +100,8 @@
     
     <div class="container mx-auto flex max-w-prose flex-col space-y-10 p-4 md:p-6">
       <header class="flex flex-row items-center justify-between">
-        
-
-<header class="flex flex-col items-start sm:items-center space-y-4 mt-4">
+        <header class="flex flex-col items-start sm:items-center space-y-4 mt-4">
   <a id="skip-nav" class="sr-only" href="#maincontent">Skip to main content</a>
-  
   <a class="text-xl font-semibold tracking-tight whitespace-nowrap" href="/">Pravendra Singh</a>
   
   <nav>
@@ -111,6 +126,42 @@
 
 
 </header>
+
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark">
+  <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+  <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+</button>
+<script>
+  (function () {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function apply(dark) {
+      root.classList.toggle('dark', dark);
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      if (meta) meta.setAttribute('content', dark ? '#1a1b26' : '#ffffff');
+    }
+    apply(root.classList.contains('dark'));
+    b.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      apply(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (e) {
+        try { if (localStorage.getItem('theme')) return; } catch (_) {}
+        apply(e.matches);
+      });
+    }
+  })();
+</script>
 
       </header>
       <main class="prose prose-slate relative md:prose-lg prose-h1:text-[2em]" id="maincontent">

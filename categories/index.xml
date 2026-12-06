@@ -7,8 +7,36 @@
     <generator>Hugo</generator>
     <language>en-us</language>
     <copyright>Pravendra Singh</copyright>
-    <lastBuildDate>Sun, 09 Aug 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://hackpravj.com/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Engineering</title>
+      <link>https://hackpravj.com/categories/engineering/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0530</pubDate>
+      <guid>https://hackpravj.com/categories/engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Indie</title>
+      <link>https://hackpravj.com/categories/indie/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0530</pubDate>
+      <guid>https://hackpravj.com/categories/indie/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Product</title>
+      <link>https://hackpravj.com/categories/product/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0530</pubDate>
+      <guid>https://hackpravj.com/categories/product/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Writing</title>
+      <link>https://hackpravj.com/categories/writing/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0530</pubDate>
+      <guid>https://hackpravj.com/categories/writing/</guid>
+      <description></description>
+    </item>
     <item>
       <title>AI</title>
       <link>https://hackpravj.com/categories/ai/</link>
@@ -35,13 +63,6 @@
       <link>https://hackpravj.com/categories/ux/</link>
       <pubDate>Sun, 09 Aug 2026 00:00:00 +0530</pubDate>
       <guid>https://hackpravj.com/categories/ux/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Writing</title>
-      <link>https://hackpravj.com/categories/writing/</link>
-      <pubDate>Wed, 31 Dec 2025 00:00:00 +0530</pubDate>
-      <guid>https://hackpravj.com/categories/writing/</guid>
       <description></description>
     </item>
     <item>
@@ -77,13 +98,6 @@
       <link>https://hackpravj.com/categories/design/</link>
       <pubDate>Sun, 10 Oct 2021 11:30:00 +0000</pubDate>
       <guid>https://hackpravj.com/categories/design/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Product</title>
-      <link>https://hackpravj.com/categories/product/</link>
-      <pubDate>Sun, 10 Oct 2021 11:30:00 +0000</pubDate>
-      <guid>https://hackpravj.com/categories/product/</guid>
       <description></description>
     </item>
     <item>

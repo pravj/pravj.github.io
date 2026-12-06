@@ -7,8 +7,15 @@
     <generator>Hugo</generator>
     <language>en-us</language>
     <copyright>Pravendra Singh</copyright>
-    <lastBuildDate>Wed, 31 Dec 2025 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://hackpravj.com/categories/writing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Doctor That Was Killing Its Patients</title>
+      <link>https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0530</pubDate>
+      <guid>https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/</guid>
+      <description>Notes from fixing a CPU leak problem in my Mac app Plug-That-In</description>
+    </item>
     <item>
       <title>The year I started writing code, again.</title>
       <link>https://hackpravj.com/blog/the-year-i-started-writing-code-again/</link>

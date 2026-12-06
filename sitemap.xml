@@ -2,22 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/categories/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/categories/engineering/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/categories/indie/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/blog/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/categories/product/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
+    <loc>https://hackpravj.com/categories/writing/</loc>
+    <lastmod>2026-12-05T00:00:00+05:30</lastmod>
+  </url><url>
     <loc>https://hackpravj.com/categories/ai/</loc>
     <lastmod>2026-08-09T00:00:00+05:30</lastmod>
   </url><url>
     <loc>https://hackpravj.com/categories/books/</loc>
     <lastmod>2026-08-09T00:00:00+05:30</lastmod>
   </url><url>
-    <loc>https://hackpravj.com/categories/</loc>
-    <lastmod>2026-08-09T00:00:00+05:30</lastmod>
-  </url><url>
     <loc>https://hackpravj.com/categories/experiment/</loc>
-    <lastmod>2026-08-09T00:00:00+05:30</lastmod>
-  </url><url>
-    <loc>https://hackpravj.com/</loc>
-    <lastmod>2026-08-09T00:00:00+05:30</lastmod>
-  </url><url>
-    <loc>https://hackpravj.com/blog/</loc>
     <lastmod>2026-08-09T00:00:00+05:30</lastmod>
   </url><url>
     <loc>https://hackpravj.com/categories/ux/</loc>
@@ -27,9 +42,6 @@
     <lastmod>2026-08-09T00:00:00+05:30</lastmod>
   </url><url>
     <loc>https://hackpravj.com/blog/the-year-i-started-writing-code-again/</loc>
-    <lastmod>2025-12-31T00:00:00+05:30</lastmod>
-  </url><url>
-    <loc>https://hackpravj.com/categories/writing/</loc>
     <lastmod>2025-12-31T00:00:00+05:30</lastmod>
   </url><url>
     <loc>https://hackpravj.com/categories/framework/</loc>
@@ -54,9 +66,6 @@
     <lastmod>2021-10-10T11:30:00+00:00</lastmod>
   </url><url>
     <loc>https://hackpravj.com/blog/how-will-drone-deliver-food-order/</loc>
-    <lastmod>2021-10-10T11:30:00+00:00</lastmod>
-  </url><url>
-    <loc>https://hackpravj.com/categories/product/</loc>
     <lastmod>2021-10-10T11:30:00+00:00</lastmod>
   </url><url>
     <loc>https://hackpravj.com/blog/finshots-storytelling-product-teardown/</loc>

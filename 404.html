@@ -24,19 +24,37 @@
   <meta name="twitter:title" content="404 Page not found">
 
 <link rel="canonical" href="https://hackpravj.com/404.html" />
-
-      <link
-        rel="stylesheet"
-        href="/css/index.min.39cfcdb9677a950173548d811c0afd850cc03f2ae25f30bde0bc1220b404d42e.css"
-        integrity="sha256-Oc/NuWd6lQFzVI2BHAr9hQzAPyriXzC94LwSILQE1C4="
-        crossorigin="anonymous"
-      />
-      <link
-        rel="stylesheet"
-        href="/css/photos.min.7d68a8afb4856793c9fb78ed546d63b89e9809a88cafdbc4922681cfed23cc34.css"
-        integrity="sha256-fWior7SFZ5PJ&#43;3jtVG1juJ6YCaiMr9vEkiaBz&#43;0jzDQ="
-        crossorigin="anonymous"
-      />
+<meta name="theme-color" content="#ffffff" />
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1a1b26');
+      }
+    } catch (e) {}
+  })();
+</script>
+        <link
+          rel="stylesheet"
+          href="/css/index.min.39cfcdb9677a950173548d811c0afd850cc03f2ae25f30bde0bc1220b404d42e.css"
+          integrity="sha256-Oc/NuWd6lQFzVI2BHAr9hQzAPyriXzC94LwSILQE1C4="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/photos.min.7d68a8afb4856793c9fb78ed546d63b89e9809a88cafdbc4922681cfed23cc34.css"
+          integrity="sha256-fWior7SFZ5PJ&#43;3jtVG1juJ6YCaiMr9vEkiaBz&#43;0jzDQ="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/dark-mode.min.a91e37ea14778467b944820ee9af08d46d09f23aac0ed3165a24748e795dff51.css"
+          integrity="sha256-qR436hR3hGe5RIIO6a8I1G0J8jqsDtMWWiR0jnld/1E="
+          crossorigin="anonymous"
+        />
 
 
       <script
@@ -78,11 +96,8 @@
     
     <div class="container mx-auto flex max-w-prose flex-col space-y-10 p-4 md:p-6">
       <header class="flex flex-row items-center justify-between">
-        
-
-<header class="flex flex-col items-start sm:items-center space-y-4 mt-4">
+        <header class="flex flex-col items-start sm:items-center space-y-4 mt-4">
   <a id="skip-nav" class="sr-only" href="#maincontent">Skip to main content</a>
-  
   <a class="text-xl font-semibold tracking-tight whitespace-nowrap" href="/">Pravendra Singh</a>
   
   <nav>
@@ -107,6 +122,42 @@
 
 
 </header>
+
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark">
+  <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+  <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+</button>
+<script>
+  (function () {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function apply(dark) {
+      root.classList.toggle('dark', dark);
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      if (meta) meta.setAttribute('content', dark ? '#1a1b26' : '#ffffff');
+    }
+    apply(root.classList.contains('dark'));
+    b.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      apply(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (e) {
+        try { if (localStorage.getItem('theme')) return; } catch (_) {}
+        apply(e.matches);
+      });
+    }
+  })();
+</script>
 
       </header>
       <main class="prose prose-slate relative md:prose-lg prose-h1:text-[2em]" id="maincontent">

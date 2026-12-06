@@ -1,0 +1,769 @@
+<!doctype html>
+<html
+  lang="en-us"
+  dir="ltr"
+>
+  <head>
+    <meta charset="utf-8" />
+<meta name="language" content="en" />
+<meta name="viewport" content="width=device-width" />
+<title>
+    A Doctor That Was Killing Its Patients | Pravendra Singh
+</title>
+  <meta name="description" content="Notes from fixing a CPU leak problem in my Mac app Plug-That-In" />
+<meta property="og:url" content="https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/">
+  <meta property="og:site_name" content="Pravendra Singh">
+  <meta property="og:title" content="A Doctor That Was Killing Its Patients">
+  <meta property="og:description" content="Notes from fixing a CPU leak problem in my Mac app Plug-That-In">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-05T00:00:00+05:30">
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+05:30">
+
+
+  <meta itemprop="name" content="A Doctor That Was Killing Its Patients">
+  <meta itemprop="description" content="Notes from fixing a CPU leak problem in my Mac app Plug-That-In">
+  <meta itemprop="datePublished" content="2026-12-05T00:00:00+05:30">
+  <meta itemprop="dateModified" content="2026-12-05T00:00:00+05:30">
+  <meta itemprop="wordCount" content="883">
+  <meta itemprop="keywords" content="Indie,Engineering,Product,Writing">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A Doctor That Was Killing Its Patients">
+  <meta name="twitter:description" content="Notes from fixing a CPU leak problem in my Mac app Plug-That-In">
+
+<link rel="canonical" href="https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/" />
+<meta name="theme-color" content="#ffffff" />
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1a1b26');
+      }
+    } catch (e) {}
+  })();
+</script>
+        <link
+          rel="stylesheet"
+          href="/css/index.min.39cfcdb9677a950173548d811c0afd850cc03f2ae25f30bde0bc1220b404d42e.css"
+          integrity="sha256-Oc/NuWd6lQFzVI2BHAr9hQzAPyriXzC94LwSILQE1C4="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/photos.min.7d68a8afb4856793c9fb78ed546d63b89e9809a88cafdbc4922681cfed23cc34.css"
+          integrity="sha256-fWior7SFZ5PJ&#43;3jtVG1juJ6YCaiMr9vEkiaBz&#43;0jzDQ="
+          crossorigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="/css/dark-mode.min.a91e37ea14778467b944820ee9af08d46d09f23aac0ed3165a24748e795dff51.css"
+          integrity="sha256-qR436hR3hGe5RIIO6a8I1G0J8jqsDtMWWiR0jnld/1E="
+          crossorigin="anonymous"
+        />
+
+
+      <script
+        src="/js/main.61a9a853dc759e130a9ca54dc5aaed035fe530ec58fb87687412148ab1fa770b.js"
+        integrity="sha256-YamoU9x1nhMKnKVNxartA1/lMOxY&#43;4dodBIUirH6dws="
+        crossorigin="anonymous"
+        defer
+      ></script>
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Z41JVBMSB"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-0Z41JVBMSB');
+        }
+      </script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@id": "https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/",
+  "@type": "BlogPosting",
+  "articleSection": [
+    "Indie",
+    "Engineering",
+    "Product",
+    "Writing"
+  ],
+  "copyrightNotice": "Pravendra Singh",
+  "datePublished": "2026-12-05",
+  "description": "Notes from fixing a CPU leak problem in my Mac app Plug-That-In",
+  "headline": "A Doctor That Was Killing Its Patients",
+  "isPartOf": {
+    "@id": "https://hackpravj.com/blog/",
+    "@type": "Blog",
+    "name": "Posts"
+  },
+  "mainEntityOfPage": "https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/",
+  "name": "A Doctor That Was Killing Its Patients",
+  "timeRequired": "PT5M",
+  "url": "https://hackpravj.com/blog/a-doctor-that-was-killing-its-patients/",
+  "wordCount": 883
+}
+</script>
+
+
+    
+  </head>
+  <body>
+    
+    <div class="container mx-auto flex max-w-prose flex-col space-y-10 p-4 md:p-6">
+      <header class="flex flex-row items-center justify-between">
+        <header class="flex flex-col items-start sm:items-center space-y-4 mt-4">
+  <a id="skip-nav" class="sr-only" href="#maincontent">Skip to main content</a>
+  <a class="text-xl font-semibold tracking-tight whitespace-nowrap" href="/">Pravendra Singh</a>
+  
+  <nav>
+    <ul class="flex flex-wrap justify-start sm:justify-center space-x-4 pt-1">
+        <li>
+          <a class="pb-1 border-b-2 transition border-transparent hover:border-slate-300" href="/about/">About</a>
+        </li>
+        <li>
+          <a aria-current="true" class="pb-1 border-b-2 transition border-transparent hover:border-slate-300 border-blue-500" href="/blog/">Posts</a>
+        </li>
+        <li>
+          <a class="pb-1 border-b-2 transition border-transparent hover:border-slate-300" href="/labs/">Labs</a>
+        </li>
+        <li>
+          <a class="pb-1 border-b-2 transition border-transparent hover:border-slate-300" href="/books/">Reading</a>
+        </li>
+        <li>
+          <a class="pb-1 border-b-2 transition border-transparent hover:border-slate-300" href="/photos/">Photos</a>
+        </li>
+    </ul>
+  </nav>
+
+
+</header>
+
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark">
+  <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+  <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+</button>
+<script>
+  (function () {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function apply(dark) {
+      root.classList.toggle('dark', dark);
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      if (meta) meta.setAttribute('content', dark ? '#1a1b26' : '#ffffff');
+    }
+    apply(root.classList.contains('dark'));
+    b.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      apply(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (e) {
+        try { if (localStorage.getItem('theme')) return; } catch (_) {}
+        apply(e.matches);
+      });
+    }
+  })();
+</script>
+
+      </header>
+      <main class="prose prose-slate relative md:prose-lg prose-h1:text-[2em]" id="maincontent">
+        <article class="main">
+    <header>
+      <h1 class="!mb-1">A Doctor That Was Killing Its Patients</h1><div class="flex flex-row items-center space-x-4">
+          <time class="text-sm italic opacity-80" datetime="2026-12-05T00:00:00&#43;05:30"
+            >December 5, 2026</time
+          >
+        </div>
+        <p class="text-base opacity-70 mt-2 mb-0">Notes from fixing a CPU leak problem in my Mac app Plug-That-In</p>
+    </header>
+
+    <p>Have you ever consulted a doctor who made the matter even worse?</p>
+<p>I hope not. You don&rsquo;t want to be that patient, nor do you want to be that doctor. Your business and online reviews will suffer if you are.</p>
+<p>I&rsquo;ve been that doctor.</p>
+<p>Late last year, I released a Mac utility app whose entire job was to save your battery. Turns out, the app itself was quietly draining that same battery.</p>
+<p>This is the story of that bug, how I tracked it down, and how I&rsquo;m making sure it doesn&rsquo;t come back.</p>
+<h3 id="app-a-prescription" class="scroll-mt-8 group">
+  App: a prescription
+  
+    <a href="#app-a-prescription"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p><a href="https://plugthat.in" target="_blank" rel="noopener">Plug That In</a>
+ is a tiny charging reminder app that nudges you to plug in (or charge) your Mac. That&rsquo;s it. That&rsquo;s the whole pitch.</p>
+<p><img src="/images/plug-that-in.webp" alt="Plug That In"></p>
+<p>It was built to scratch my own itch.</p>
+<p>macOS starts warning you at 10%, but that cornered notification never stood a chance when I was deep in focused work, presenting in a meeting, or caught up in a conversation.</p>
+<p>Then my Mac would die mid-sentence, and I&rsquo;d be out of flow, ready to take another leak.</p>
+<p>So I made a menu-bar app that nudges me a little harder and smarter than macOS does. It throws an overlay right next to my cursor when the battery hits a level I choose.</p>
+<p>It&rsquo;s designed to be a little annoying, with the overlay following your cursor, and that does the job.</p>
+<p>That was my prescription for a Mac dying at a crucial moment.</p>
+<h3 id="hn-comment-the-first-symptom" class="scroll-mt-8 group">
+  HN comment: the first symptom
+  
+    <a href="#hn-comment-the-first-symptom"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>Last December, I dropped the app into one of those &ldquo;Ask HN: What are you working on?&rdquo; threads.</p>
+<p>The first reply made my day, then slowly ruined it.</p>
+<p><img src="/images/plug-that-in-hn-comments.png" alt="HN comment from danr4"></p>
+<p>Someone on the internet, <em>danr4</em>, said my app had a problem. <a href="https://xkcd.com/386/" target="_blank" rel="noopener">xkcd 386</a>
+ was the first thing that came to mind: <em>they have to be wrong.</em></p>
+<p>I didn&rsquo;t want to ignore the feedback, so I wrote them an email asking for more details.</p>
+<p>Then life happened, and I forgot all about this particular problem until a month ago.</p>
+<h3 id="reviews-complications" class="scroll-mt-8 group">
+  Reviews: complications
+  
+    <a href="#reviews-complications"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>One day, out of nowhere, I got an email alert: the app&rsquo;s rating had dropped from 4.9 to 4.5.</p>
+<p>I was under the illusion the app had reached a <em>steady state</em>, but this was a shocker.</p>
+<p>There were two recent reviews, both reporting the same problem: <em>the app was draining the battery</em>. The newer one was even more brutal, and I could already imagine a line chart with the app&rsquo;s reputation crashing to the ground.</p>
+<p><img src="/images/plug-that-in-store-reviews.png" alt="App Store reviews"></p>
+<p>The &ldquo;irony&rdquo; that <em>danr4</em> highlighted in the HN comment, was now on the record, with a star rating attached to it.</p>
+<h3 id="bug-a-diagnosis" class="scroll-mt-8 group">
+  Bug: a diagnosis
+  
+    <a href="#bug-a-diagnosis"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>This time, I took it to heart. I didn&rsquo;t want to get labeled as the killer doctor.</p>
+<p>When building the app, I made a conscious decision not to log/store any events, thinking it would be overkill for an app this small. That was a mistake.</p>
+<p>After observing the app&rsquo;s behavior for half an hour, I found a comically small culprit.</p>
+<p>The notification overlay has a little lightning-bolt icon that pulses. To make it pulse, past-me (and my Claude) had written a timer that fires sixty times a second to change the icon&rsquo;s color.</p>
+<figure class="codeblock not-prose relative scroll-mt-8" id="codeblock-01">
+  <aside
+    class="absolute right-0 top-0 hidden rounded-bl-sm rounded-tr-sm bg-white/10 px-2 py-1 text-white/70 transition-opacity md:inline-block"
+  >
+    <div class="codeblock-meta flex max-w-xs flex-row items-center space-x-3">
+      <div class="small-caps shrink cursor-default truncate font-mono text-xs" aria-hidden="true">
+        <span class="relative">swift</span>
+      </div>
+      <div>
+        <clipboard-copy
+          type="button"
+          aria-label="Copy code to clipboard"
+          title="Copy code to clipboard"
+          class="block cursor-pointer transition-colors hover:text-sky-400"
+          target="#codeblock-01 code"
+        >
+          <svg
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="lucide lucide-clipboard h-4 w-4"
+  viewBox="0 0 24 24"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+</svg>
+
+        </clipboard-copy>
+      </div>
+      <div>
+        <a
+          href="#codeblock-01"
+          class="block"
+          aria-label="Link to this code block"
+          title="Link to this code block"
+        >
+          <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+        </a>
+      </div>
+    </div>
+  </aside>
+  <p class="sr-only">swift code snippet start</p>
+  <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-swift" data-lang="swift"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nv">timer</span> <span class="p">=</span> <span class="n">Timer</span><span class="p">.</span><span class="n">scheduledTimer</span><span class="p">(</span><span class="n">withTimeInterval</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">repeats</span><span class="p">:</span> <span class="kc">true</span><span class="p">)</span> <span class="p">{</span> <span class="p">[</span><span class="kr">weak</span> <span class="n">iconView</span><span class="p">]</span> <span class="kc">_</span> <span class="k">in</span>
+</span></span><span class="line"><span class="cl">    <span class="k">guard</span> <span class="kd">let</span> <span class="nv">iconView</span> <span class="p">=</span> <span class="n">iconView</span> <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// blend the bolt&#39;s tint toward yellow and back …</span>
+</span></span><span class="line"><span class="cl">    <span class="n">iconView</span><span class="p">.</span><span class="n">contentTintColor</span> <span class="p">=</span> <span class="n">blendedColor</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="n">RunLoop</span><span class="p">.</span><span class="n">current</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">timer</span><span class="p">,</span> <span class="n">forMode</span><span class="p">:</span> <span class="p">.</span><span class="n">common</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// … The timer is not stored, and never invalidated.</span></span></span></code></pre></div>
+  <p class="sr-only">swift code snippet end</p>
+
+  
+</figure>
+<p>Basically, the timer gets created and added to the run loop, and then nothing ever calls <code>invalidate()</code>.</p>
+<p>Every notification left a timer ticking after the overlay was gone, and those timers kept the app awake, so macOS could never let it sleep.</p>
+<p><img src="/images/plug-that-in-cpu-profiler.png" alt="CPU profiler showing the leaked timer"></p>
+<h3 id="fix-a-treatment-and-a-trial" class="scroll-mt-8 group">
+  Fix: a treatment and a trial
+  
+    <a href="#fix-a-treatment-and-a-trial"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p>Finding and writing the fix was easy; I wanted to be certain the problem was actually solved.</p>
+<p>So I ran an experiment on my system, tracking the app&rsquo;s CPU usage every five minutes across three phases:</p>
+<ul>
+<li><strong>Good</strong>: 5 days on the fixed build</li>
+<li><strong>Bad</strong>: 10 days on the old broken build</li>
+<li><strong>Good</strong>: another 10 days on the fixed build</li>
+</ul>
+<p>For the first five days on the fixed build, CPU usage stayed close to zero. When I switched to the old broken build, it jumped to 6–18%, with frequent spikes.</p>
+<p>Ten days later, I switched back to the fixed build, and CPU usage dropped straight to zero.</p>
+<p><img src="/images/plug-that-in-cpu-over-time.png" alt="CPU over time: fixed → broken → fixed"></p>
+<p>Overall, the average CPU % for the problematic build turned out to be the same as what was reported in the App Store reviews, ~11%, whereas it was &lt;0.1% for the fixed build.</p>
+<p><img src="/images/plug-that-in-avg-cpu.png" alt="Average CPU: fixed 0.03% vs broken 10.5%"></p>
+<h3 id="what-im-taking-from-it" class="scroll-mt-8 group">
+  What I&rsquo;m taking from it
+  
+    <a href="#what-im-taking-from-it"
+        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
+        aria-hidden="true" title="Link to this heading" tabindex="-1">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-link w-4 h-4 block"
+  viewBox="0 0 24 24"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+</svg>
+
+    </a>
+  
+</h3>
+<p><a href="https://www.plugthat.in/changelog" target="_blank" rel="noopener">1.3.1 is out</a>
+ as of November 2026, and the problem is gone; but there are two clear takeaways from this episode.</p>
+<p><strong>A) Close the loop:</strong> I should have acted in a timely manner on the feedback, because people who take the time to tell you your thing is broken are doing you a favour.</p>
+<p><strong>B) Never skip logging:</strong> To avoid tracking, <em>thinking it will be overkill for a small pay-and-forget app</em>, I didn&rsquo;t log or measure anything after the launch. That turned out to be a bad call. Without any data, the problem went unnoticed until it became impossible to ignore.</p>
+<p>Anyway. The patient is stable.</p>
+
+  </article>
+    <aside class="not-prose flex flex-col space-y-8 border-t pt-6">
+    <section class="flex flex-col space-y-4">
+      <h2 class="flex flex-row items-center space-x-2 text-lg font-semibold">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-shapes h-4 w-4"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+>
+  <path
+    d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"
+  />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+  <circle cx="17.5" cy="17.5" r="3.5" />
+</svg>
+
+        <span>Categories</span>
+      </h2>
+
+      <ul class="ml-6 flex flex-row flex-wrap items-center space-x-2">
+          <li>
+            <a href="/categories/indie/" class="taxonomy category">Indie</a>
+          </li>
+          <li>
+            <a href="/categories/engineering/" class="taxonomy category">Engineering</a>
+          </li>
+          <li>
+            <a href="/categories/product/" class="taxonomy category">Product</a>
+          </li>
+          <li>
+            <a href="/categories/writing/" class="taxonomy category">Writing</a>
+          </li>
+      </ul>
+    </section>
+</aside>
+
+
+  
+  
+  <style>
+    #toc-toggle {
+      display: flex;
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background-color: #1e293b;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      align-items: center;
+      justify-content: space-between;
+      min-width: 180px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    #toc-toggle:hover { background-color: #334155; }
+    #toc-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    #reading-progress {
+      width: 24px;
+      height: 24px;
+      transform: rotate(-90deg);
+    }
+    #reading-progress-bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.2);
+      stroke-width: 2;
+    }
+    #reading-progress-bar {
+      fill: none;
+      stroke: white;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 54;
+      stroke-dashoffset: 54;
+      transition: stroke-dashoffset 0.1s ease;
+    }
+    #toc-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #toc-drawer.open {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #toc-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0,0,0,0);
+      transition: background-color 0.3s ease;
+    }
+    #toc-drawer.open #toc-backdrop {
+      background-color: rgba(0,0,0,0.5);
+    }
+    #toc-drawer-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 1rem 1rem 0 0;
+      max-height: 70vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 25px -5px rgba(0,0,0,0.1);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    #toc-drawer.open #toc-drawer-content {
+      transform: translateY(0);
+    }
+    #toc-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    #toc-drawer-header h3 {
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+    #toc-close {
+      padding: 0.25rem;
+      color: #64748b;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    #toc-close:hover { color: #334155; }
+    #toc-content {
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    #toc-content nav ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    #toc-content nav ul ul {
+      padding-left: 1rem;
+    }
+    #toc-content nav a {
+      display: block;
+      padding: 0.5rem 0;
+      color: #475569;
+      text-decoration: none;
+    }
+    #toc-content nav a:hover { color: #1e293b; }
+  </style>
+  <button id="toc-toggle" aria-label="Toggle table of contents">
+    <span id="toc-toggle-left">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
+      On this page
+    </span>
+    <svg id="reading-progress" viewBox="0 0 20 20">
+      <circle id="reading-progress-bg" cx="10" cy="10" r="8.5"></circle>
+      <circle id="reading-progress-bar" cx="10" cy="10" r="8.5"></circle>
+    </svg>
+  </button>
+
+  
+  <div id="toc-drawer">
+    <div id="toc-backdrop"></div>
+    <div id="toc-drawer-content">
+      <div id="toc-drawer-header">
+        <h3>On this page</h3>
+        <button id="toc-close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="toc-content">
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#app-a-prescription">App: a prescription</a></li>
+        <li><a href="#hn-comment-the-first-symptom">HN comment: the first symptom</a></li>
+        <li><a href="#reviews-complications">Reviews: complications</a></li>
+        <li><a href="#bug-a-diagnosis">Bug: a diagnosis</a></li>
+        <li><a href="#fix-a-treatment-and-a-trial">Fix: a treatment and a trial</a></li>
+        <li><a href="#what-im-taking-from-it">What I&rsquo;m taking from it</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('toc-toggle');
+      const drawer = document.getElementById('toc-drawer');
+      const backdrop = document.getElementById('toc-backdrop');
+      const closeBtn = document.getElementById('toc-close');
+      const tocContent = document.getElementById('toc-content');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      toggle.addEventListener('click', openDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+
+      
+      tocContent.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      
+      const progressBar = document.getElementById('reading-progress-bar');
+      const circumference = 2 * Math.PI * 8.5; 
+
+      function updateProgress() {
+        const article = document.querySelector('article.main');
+        if (!article) return;
+
+        const articleTop = article.offsetTop;
+        const articleHeight = article.offsetHeight;
+        const windowHeight = window.innerHeight;
+        const scrollY = window.scrollY;
+
+        
+        const start = articleTop;
+        const end = articleTop + articleHeight - windowHeight;
+        const progress = Math.min(Math.max((scrollY - start) / (end - start), 0), 1);
+
+        const offset = circumference - (progress * circumference);
+        progressBar.style.strokeDashoffset = offset;
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+  </script>
+
+      </main>
+    
+      <footer class="mt-20 border-t border-neutral-100 pt-2 text-xs">
+        <section class="items-top flex flex-row justify-between opacity-70">
+  <div class="flex flex-col space-y-2">
+      <p>Copyright &copy; 2026, Pravendra Singh.</p>
+
+  </div>
+    <div>
+      <a
+        href="https://github.com/michenriksen/hugo-theme-til"
+        title="Today I Learned &#8212; A Hugo theme by Michael Henriksen"
+        data-theme-version="0.6.0"
+        >theme: til</a
+      >
+    </div>
+</section>
+
+      </footer>
+    </div>
+    
+  </body>
+</html>
