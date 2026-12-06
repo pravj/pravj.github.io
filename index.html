@@ -158,19 +158,27 @@ Have you seen this page where I ramble about myself?">
       b.setAttribute('aria-pressed', dark ? 'true' : 'false');
       if (meta) meta.setAttribute('content', dark ? '#1a1b26' : '#ffffff');
     }
-    apply(root.classList.contains('dark'));
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function saved() {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+    
+    
+    function sync() {
+      var s = saved();
+      apply(s ? s === 'dark' : mq.matches);
+    }
+    sync();
     b.addEventListener('click', function () {
       var dark = !root.classList.contains('dark');
       apply(dark);
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     });
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) {
-      mq.addEventListener('change', function (e) {
-        try { if (localStorage.getItem('theme')) return; } catch (_) {}
-        apply(e.matches);
-      });
+      mq.addEventListener('change', function () { if (!saved()) sync(); });
     }
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('storage', function (e) { if (e.key === 'theme') sync(); });
   })();
 </script>
 
